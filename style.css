@@ -1,0 +1,259 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+html,
+body {
+  overflow: hidden;
+}
+
+body {
+  background: linear-gradient(135deg, #d0f1ff, #fce2f2);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+body[data-mode="pomodoro"] {
+  background: linear-gradient(135deg, #ffe8d6, #ffafcc);
+}
+
+body[data-mode="cooking"] {
+  background: linear-gradient(135deg, #e0ffd8, #f9fbe7);
+}
+
+body[data-mode="pomodoro"] header h1,
+body[data-mode="cooking"] header h1 {
+  color: #6b2f2f;
+}
+
+body[data-mode="stopwatch"] header h1 {
+  color: #184d2b;
+}
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  padding: 32px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  color: #184d2b;
+  margin-bottom: 24px;
+}
+
+.mode-selector {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.mode-selector button {
+  padding: 10px 20px;
+  background-color: #ffffffcc;
+  border: 2px solid #184d2b;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mode-selector button.active,
+.mode-selector button:hover {
+  background-color: #184d2b;
+  color: #fff;
+}
+
+.timer-display .time {
+  font-size: 6rem;
+  margin-bottom: 32px;
+  color: #184d2b;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.controls button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 20px;
+  background-color: #184d2b;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.controls button:hover {
+  background-color: #14693c;
+}
+
+.timer-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.controls button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.main-box {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+.stopwatch-section {
+  flex: 0 0 65%;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.stopwatch-section .time {
+  font-size: 6rem;
+  margin-bottom: 32px;
+  color: #184d2b;
+}
+
+.stopwatch-section .controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.lap-history-section {
+  flex: 0 0 35%;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+}
+
+.lap-history-section h2 {
+  text-align: center;
+  font-size: 1.4rem;
+  color: #184d2b;
+  margin-bottom: 12px;
+}
+
+.lap-history-section .laps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lap-history-section .laps li {
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  background: #ffffffcc;
+  border-radius: 10px;
+  color: #333;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .timer-display .time {
+    font-size: 10rem;
+  }
+}
+
+@media (max-width: 768px) and (orientation: landscape) {
+  .timer-display {
+    flex-direction: row;
+    gap: 24px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .timer-display .time {
+    font-size: 4rem;
+    flex: 1;
+    text-align: center;
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .laps {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  .main-box {
+    flex-direction: column;
+  }
+
+  .stopwatch-section,
+  .lap-history-section {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .stopwatch-section .time {
+    font-size: 4rem;
+  }
+}
+
+.controls button {
+  transition: transform 0.2s ease;
+}
+
+.controls button:active {
+  transform: scale(0.94);
+}
+.lap-history-section .laps li {
+  animation: bubbleIn 0.4s ease-out;
+}
+
+@keyframes bubbleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  80% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
