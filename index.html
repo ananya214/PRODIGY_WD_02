@@ -20,7 +20,8 @@
 
       <main class="main-box">
         <section class="stopwatch-section">
-          <div class="time">00:00:00</div>
+          <div class="time" aria-label="Timer display">00:00:00.00</div>
+
           <div class="controls">
             <button id="start">Start</button>
             <button id="pause">Pause</button>
@@ -31,7 +32,7 @@
 
         <aside class="lap-history-section">
           <h2>History</h2>
-          <ul class="laps"></ul>
+          <ul class="laps" aria-live="polite"></ul>
         </aside>
       </main>
     </div>

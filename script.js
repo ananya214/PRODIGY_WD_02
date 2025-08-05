@@ -12,17 +12,19 @@ const lapBtn = document.getElementById("lap");
 const lapsList = document.querySelector(".laps");
 
 // Timer state
-let stopwatchTime = 0;
+let stopwatchTime = 0; // in milliseconds
 let pomodoroTime = 25 * 60;
 let cookingTime = 10 * 60;
 let interval = null;
 
-// Format time as hh:mm:ss
-function formatTime(seconds) {
-  const h = String(Math.floor(seconds / 3600)).padStart(2, "0");
-  const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
-  const s = String(seconds % 60).padStart(2, "0");
-  return `${h}:${m}:${s}`;
+// Format time as hh:mm:ss.ms
+function formatTime(milliseconds) {
+  const totalSeconds = Math.floor(milliseconds / 1000);
+  const h = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+  const s = String(totalSeconds % 60).padStart(2, "0");
+  const ms = String(Math.floor((milliseconds % 1000) / 10)).padStart(2, "0");
+  return `${h}:${m}:${s}.${ms}`;
 }
 
 // Update the timer display
@@ -30,9 +32,9 @@ function updateDisplay() {
   if (currentMode === "stopwatch") {
     timeDisplay.textContent = formatTime(stopwatchTime);
   } else if (currentMode === "pomodoro") {
-    timeDisplay.textContent = formatTime(pomodoroTime);
+    timeDisplay.textContent = formatTime(pomodoroTime * 1000);
   } else if (currentMode === "cooking") {
-    timeDisplay.textContent = formatTime(cookingTime);
+    timeDisplay.textContent = formatTime(cookingTime * 1000);
   }
 }
 
@@ -47,7 +49,7 @@ function startTimer() {
 
   interval = setInterval(() => {
     if (currentMode === "stopwatch") {
-      stopwatchTime++;
+      stopwatchTime += 10;
     } else if (currentMode === "pomodoro") {
       if (pomodoroTime > 0) {
         pomodoroTime--;
@@ -67,7 +69,7 @@ function startTimer() {
     }
 
     updateDisplay();
-  }, 1000);
+  }, 10); // every 10ms
 }
 
 // Pause the timer
@@ -97,29 +99,23 @@ function resetTimer() {
 // Handle mode switching
 modeButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
-    // Do nothing if already on same mode
     if (btn.dataset.mode === currentMode) return;
 
-    // Clear any running timer
     clearInterval(interval);
     interval = null;
 
-    // UI update
     modeButtons.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
 
-    // Set new mode
     currentMode = btn.dataset.mode;
     document.body.setAttribute("data-mode", currentMode);
 
-    // Reset only current mode timer
     if (currentMode === "pomodoro") pomodoroTime = 25 * 60;
     if (currentMode === "cooking") cookingTime = 10 * 60;
 
     updateDisplay();
     updateLapButtonState();
 
-    // Handle laps display
     if (currentMode === "stopwatch") {
       loadLaps();
     } else {
