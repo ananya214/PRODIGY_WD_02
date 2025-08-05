@@ -47,6 +47,7 @@ body[data-mode="stopwatch"] header h1 {
   text-align: center;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 header h1 {
@@ -58,6 +59,7 @@ header h1 {
 .mode-selector {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 32px;
 }
@@ -150,6 +152,9 @@ header h1 {
   padding: 24px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .stopwatch-section .controls {
@@ -197,9 +202,10 @@ header h1 {
   animation: bubbleIn 0.4s ease-out;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .main-box {
     flex-direction: column;
+    gap: 16px;
   }
 
   .stopwatch-section,
@@ -209,11 +215,38 @@ header h1 {
   }
 
   .time {
-    font-size: 4rem;
+    font-size: 4.5rem;
   }
 
   .laps {
-    display: none;
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 16px;
+  }
+
+  .time {
+    font-size: 3rem;
+  }
+
+  .mode-selector {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .controls {
+    gap: 12px;
+  }
+
+  .lap-history-section h2 {
+    font-size: 1.2rem;
+  }
+
+  .lap-history-section .laps li {
+    font-size: 0.9rem;
   }
 }
 
